@@ -3,6 +3,7 @@ import { PageHero, PageShell, SplitFeature, pageMeta } from "@/components/site/p
 import { Process, WhyLevy } from "@/components/site/why-safety";
 import { Credentials, Testimonials } from "@/components/site/industries";
 import { Reveal } from "@/components/site/reveal";
+import { Generations } from "@/components/site/generations";
 import aboutCrew from "@/assets/about-crew.jpg";
 import contactMeeting from "@/assets/contact-meeting.jpg";
 import asbestos from "@/assets/svc-asbestos.jpg";
@@ -16,12 +17,6 @@ export const Route = createFileRoute("/about")({
       "Meet Levy Contractors, a third-generation family business since 1979. Commercial asbestos abatement and demolition across Tennessee, Alabama, Kentucky and Georgia."),
   component: AboutPage,
 });
-
-const GENERATIONS = [
-  { n: "01", name: "Bobby Young", role: "Founder", copy: "Established the business in 1979 with a vision of quality workmanship and dependable service." },
-  { n: "02", name: "Kellye Bradley", role: "Second Generation", copy: "Carried the family legacy forward, growing the business while holding to its founding values." },
-  { n: "03", name: "Nick Bradley", role: "Third Generation", copy: "Leads the next chapter — the same values, a new generation of dedication." },
-];
 
 function FamilyLegacy() {
   return (
@@ -38,11 +33,6 @@ function FamilyLegacy() {
               third-generation family business with a legacy dating back to 1979.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-white/70">
-              What began with Bobby Young, who established the business with a vision of providing
-              quality workmanship and dependable service, has grown into a family legacy carried
-              forward by his daughter, Kellye Bradley, and now the third generation, Nick Bradley.
-            </p>
-            <p className="mt-4 text-[16px] leading-relaxed text-white/70">
               Over the years, the business has continued to evolve while staying true to the values
               on which it was founded: integrity, quality, reliability, and a commitment to customer
               satisfaction.
@@ -53,28 +43,9 @@ function FamilyLegacy() {
               built on trust, hard work, and lasting relationships.
             </p>
           </Reveal>
-          <div className="grid gap-px bg-white/10">
-            {GENERATIONS.map((gen, index) => (
-              <Reveal key={gen.name} delay={index * 100}>
-                <div className="group flex h-full items-start gap-6 bg-ink p-7 transition-colors hover:bg-safety md:p-9">
-                  <p className="font-display text-3xl leading-none text-safety transition-colors group-hover:text-accent-foreground">
-                    {gen.n}
-                  </p>
-                  <div>
-                    <h3 className="font-display text-2xl text-white transition-colors group-hover:text-accent-foreground">
-                      {gen.name}
-                    </h3>
-                    <p className="mt-1 text-[11px] font-semibold tracking-[0.18em] text-safety uppercase transition-colors group-hover:text-accent-foreground/80">
-                      {gen.role}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-white/60 transition-colors group-hover:text-accent-foreground/80">
-                      {gen.copy}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal>
+            <Generations />
+          </Reveal>
         </div>
       </div>
     </section>

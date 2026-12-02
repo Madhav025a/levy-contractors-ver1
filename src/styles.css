@@ -273,6 +273,15 @@
   }
 }
 
+@keyframes levy-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 @keyframes levy-typing {
   0%,
   60%,
@@ -300,6 +309,10 @@
 
 @utility anim-pulse-ring {
   animation: levy-pulse-ring 2.4s ease-out infinite;
+}
+
+@utility anim-progress {
+  animation: levy-progress 5500ms linear both;
 }
 
 @utility reveal {
