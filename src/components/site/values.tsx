@@ -1,43 +1,49 @@
 import { Fragment, useEffect, useState, type KeyboardEvent } from "react";
 
-const GENERATIONS = [
+const VALUES = [
   {
     numeral: "I",
-    name: "Bobby Young",
-    role: "Founder",
-    copy: "Established the business in 1979 with a vision of quality workmanship and dependable service.",
+    name: "Integrity",
+    role: "How we start",
+    copy: "We tell clients the truth about scope, risk, and cost before the work begins, and we keep that same straight talk through closeout.",
   },
   {
     numeral: "II",
-    name: "Kellye Bradley",
-    role: "Second Generation",
-    copy: "Carried the family legacy forward, growing the business while holding to its founding values.",
+    name: "Quality",
+    role: "How we build",
+    copy: "Workmanship that holds up — engineered containment, careful removal, and a clean handover every crew leaves behind.",
   },
   {
     numeral: "III",
-    name: "Nick Bradley",
-    role: "Third Generation",
-    copy: "Leads the next chapter — the same values, a new generation of dedication.",
+    name: "Reliability",
+    role: "How we show up",
+    copy: "We arrive when we say we will, keep the schedule we agreed to, and keep the site safe and running while we work.",
+  },
+  {
+    numeral: "IV",
+    name: "Customer Satisfaction",
+    role: "How we finish",
+    copy: "We stay easy to reach, answer questions quickly, and stand behind the work long after it is handed over.",
   },
 ];
 
 const DURATION = 5500;
 
-export function Generations() {
+export function Values() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (paused) return;
     const id = window.setInterval(
-      () => setActive((i) => (i + 1) % GENERATIONS.length),
+      () => setActive((i) => (i + 1) % VALUES.length),
       DURATION,
     );
     return () => window.clearInterval(id);
   }, [paused]);
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const last = GENERATIONS.length - 1;
+    const last = VALUES.length - 1;
     if (e.key === "ArrowRight" || e.key === "ArrowDown") {
       e.preventDefault();
       setActive((i) => (i >= last ? 0 : i + 1));
@@ -53,7 +59,7 @@ export function Generations() {
     }
   };
 
-  const gen = GENERATIONS[active]!;
+  const value = VALUES[active]!;
 
   return (
     <div
@@ -65,13 +71,13 @@ export function Generations() {
     >
       <div
         role="tablist"
-        aria-label="Levy family generations"
+        aria-label="What Levy Contractors stands on"
         aria-orientation="horizontal"
         onKeyDown={onKey}
         className="flex items-center"
       >
-        {GENERATIONS.map((g, i) => (
-          <Fragment key={g.name}>
+        {VALUES.map((v, i) => (
+          <Fragment key={v.name}>
             {i > 0 && (
               <span
                 aria-hidden
@@ -83,9 +89,9 @@ export function Generations() {
             <button
               type="button"
               role="tab"
-              id={`gen-tab-${i}`}
+              id={`value-tab-${i}`}
               aria-selected={i === active}
-              aria-controls="gen-panel"
+              aria-controls="value-panel"
               tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
               className="group flex shrink-0 flex-col items-center gap-3 px-2 outline-none"
@@ -102,7 +108,7 @@ export function Generations() {
                   i === active ? "text-white" : "text-white/40 group-hover:text-white/70"
                 }`}
               >
-                {g.numeral}
+                {v.numeral}
               </span>
             </button>
           </Fragment>
@@ -110,9 +116,9 @@ export function Generations() {
       </div>
 
       <div
-        id="gen-panel"
+        id="value-panel"
         role="tabpanel"
-        aria-labelledby={`gen-tab-${active}`}
+        aria-labelledby={`value-tab-${active}`}
         key={active}
         className="anim-slide-up relative mt-8 min-h-[250px] overflow-hidden border-t border-ink-line pt-8"
       >
@@ -120,13 +126,13 @@ export function Generations() {
           aria-hidden
           className="pointer-events-none absolute right-0 -bottom-10 select-none font-display text-[170px] leading-none text-white/5"
         >
-          {gen.numeral}
+          {value.numeral}
         </span>
-        <p className="eyebrow text-safety">{gen.role}</p>
+        <p className="eyebrow text-safety">{value.role}</p>
         <h3 className="mt-3 font-display text-4xl leading-none text-white md:text-5xl">
-          {gen.name}
+          {value.name}
         </h3>
-        <p className="mt-5 max-w-[46ch] text-[15px] leading-relaxed text-white/65">{gen.copy}</p>
+        <p className="mt-5 max-w-[46ch] text-[15px] leading-relaxed text-white/65">{value.copy}</p>
         <div className="absolute right-0 bottom-0 left-0 h-px bg-white/10">
           <div
             className="anim-progress h-px bg-safety"
@@ -136,7 +142,7 @@ export function Generations() {
       </div>
 
       <p className="mt-6 text-[11px] font-semibold tracking-[0.18em] text-white/35 uppercase">
-        Established 1979 &middot; Three generations
+        Established 1979 &middot; The values we work by
       </p>
     </div>
   );
