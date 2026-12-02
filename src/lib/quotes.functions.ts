@@ -26,7 +26,9 @@ export const submitQuoteRequest = createServerFn({ method: "POST" })
     try {
       await saveQuoteToMysql(data);
     } catch (err) {
-      console.error("Quote MySQL save failed:", err instanceof Error ? err.message : err);
+      console.error("Quote MySQL save failed:", err instanceof Error ? err.message : err, {
+        code: (err as { code?: string })?.code,
+      });
       return { ok: false as const, saved_to: "error" as const };
     }
     // Saved. Email failures are logged only; the enquiry stays saved.

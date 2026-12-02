@@ -21,12 +21,36 @@ export function isMysqlConfigured() {
   return Boolean(env["DB_HOST"] && env["DB_NAME"] && env["DB_USER"]);
 }
 
+// TLS for GoDaddy MySQL. MySQL 8's caching_sha2_password sends the password in full
+// only over a secure channel; with TLS the server no longer needs to hand out its RSA key.
+// Certificates are always verified (rejectUnauthorized: true). Node's trusted CA store is used
+// by default; if the host uses a private CA, put its PEM in DB_SSL_CA (literal "\n" allowed).
+function tlsOptions() {
+  const caRaw = process.env["DB_SSL_CA"];
+  const ca = caRaw ? caRaw.replace(/\\n/g, "\n") : undefined;
+  return {
+    rejectUnauthorized: true,
+    minVersion: "TLSv1.2" as const,
+    ...(ca ? { ca } : {}),
+  };
+}
+
 export async function getPool(): Promise<Pool> {
   if (!poolPromise) {
+    const host = process.env["DB_HOST"] ?? "";
+    const port = Number(process.env["DB_PORT"] || 3306);
+    console.log("mysql.pool.create", {
+      host,
+      port,
+      tls: true,
+      verifyCert: true,
+      customCa: Boolean(process.env["DB_SSL_CA"]),
+    });
     poolPromise = import("mysql2/promise").then((mysql) =>
       mysql.createPool({
-        host: process.env["DB_HOST"] ?? "",
-        port: Number(process.env["DB_PORT"] || 3306),
+        ssl: tlsOptions(),
+        host,
+        port,
         database: process.env["DB_NAME"] ?? "",
         user: process.env["DB_USER"] ?? "",
         password: process.env["DB_PASSWORD"] ?? "",
@@ -63,11 +87,14 @@ export async function ensureTable(pool: Pool) {
 export async function saveQuoteToMysql(q: QuoteInput): Promise<number> {
   const pool = await getPool();
   await ensureTable(pool);
+  const started = Date.now();
   const [result] = await pool.execute(
     `INSERT INTO quote_requests
       (full_name, company, email, phone, project_location, service, message, source_page)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     [q.full_name, q.company, q.email, q.phone, q.project_location, q.service, q.message, q.source_page],
   );
-  return (result as { insertId: number }).insertId;
+  const insertId = (result as { insertId: number }).insertId;
+  console.log("mysql.quote.saved", { insertId, ms: Date.now() - started });
+  return insertId;
 }
