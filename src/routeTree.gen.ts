@@ -21,6 +21,7 @@ import { Route as AdminSetupRouteImport } from './routes/admin/setup'
 import { Route as ProjectsSlugRouteImport } from './routes/projects_.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as StudioSplatRouteImport } from './routes/studio.$'
 import { Route as AdminPanelIndexRouteImport } from './routes/admin/_panel/index'
 import { Route as AdminPanelAccountRouteImport } from './routes/admin/_panel/account'
 import { Route as AdminPanelUsersRouteImport } from './routes/admin/_panel/users'
@@ -86,6 +87,11 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioSplatRoute = StudioSplatRouteImport.update({
+  id: '/studio/$',
+  path: '/studio/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminPanelIndexRoute = AdminPanelIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/admin/setup': typeof AdminSetupRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/studio/$': typeof StudioSplatRoute
   '/services/': typeof ServicesIndexRoute
   '/admin/account': typeof AdminPanelAccountRoute
   '/admin/users': typeof AdminPanelUsersRoute
@@ -136,6 +143,7 @@ export interface FileRoutesByTo {
   '/admin/setup': typeof AdminSetupRoute
   '/projects/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/studio/$': typeof StudioSplatRoute
   '/services': typeof ServicesIndexRoute
   '/admin/account': typeof AdminPanelAccountRoute
   '/admin/users': typeof AdminPanelUsersRoute
@@ -155,6 +163,7 @@ export interface FileRoutesById {
   '/admin/setup': typeof AdminSetupRoute
   '/projects_/$slug': typeof ProjectsSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/studio/$': typeof StudioSplatRoute
   '/services/': typeof ServicesIndexRoute
   '/admin/_panel/account': typeof AdminPanelAccountRoute
   '/admin/_panel/users': typeof AdminPanelUsersRoute
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
     | '/admin/setup'
     | '/projects/$slug'
     | '/services/$slug'
+    | '/studio/$'
     | '/services/'
     | '/admin/account'
     | '/admin/users'
@@ -192,6 +202,7 @@ export interface FileRouteTypes {
     | '/admin/setup'
     | '/projects/$slug'
     | '/services/$slug'
+    | '/studio/$'
     | '/services'
     | '/admin/account'
     | '/admin/users'
@@ -210,6 +221,7 @@ export interface FileRouteTypes {
     | '/admin/setup'
     | '/projects_/$slug'
     | '/services/$slug'
+    | '/studio/$'
     | '/services/'
     | '/admin/_panel/account'
     | '/admin/_panel/users'
@@ -229,6 +241,7 @@ export interface RootRouteChildren {
   AdminSetupRoute: typeof AdminSetupRoute
   ProjectsSlugRoute: typeof ProjectsSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  StudioSplatRoute: typeof StudioSplatRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
@@ -318,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio/$': {
+      id: '/studio/$'
+      path: '/studio/$'
+      fullPath: '/studio/$'
+      preLoaderRoute: typeof StudioSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/_panel/': {
       id: '/admin/_panel/'
       path: '/'
@@ -379,6 +399,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSetupRoute: AdminSetupRoute,
   ProjectsSlugRoute: ProjectsSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  StudioSplatRoute: StudioSplatRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
