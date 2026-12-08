@@ -19,3 +19,4 @@
 - Admin dashboard (/admin) uses its own MySQL tables (admin_users, admin_sessions, quote_status, quote_notes) with scrypt hashes and httpOnly session cookies; every admin server function re-checks role server-side because GoDaddy hosting has no Lovable auth.
 - Keep public-page metadata and head-rendered breadcrumbs in src/lib/seo.ts, with one canonical per leaf and stable organization references; this prevents conflicting search identities across pages.
 - MySQL pool always connects over TLS with certificate verification (optional DB_SSL_CA for a private CA); never use allowPublicKeyRetrieval or rejectUnauthorized:false, because caching_sha2_password must authenticate over a verified channel.
+- Sanity Studio is served at /studio (client-only, lazy-loaded, noindex) from src/sanity; Sanity holds site content only, never quote/enquiry data, and the public site must fall back to bundled content when Sanity is unavailable.
