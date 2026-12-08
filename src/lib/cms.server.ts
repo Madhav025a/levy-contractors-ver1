@@ -6,7 +6,7 @@ export const sanity = createClient({
   projectId: sanityProjectId,
   dataset: sanityDataset,
   apiVersion: sanityApiVersion,
-  useCdn: true,
+  useCdn: false, // edits show immediately; traffic is low
   perspective: "published",
   timeout: 4000,
 });
