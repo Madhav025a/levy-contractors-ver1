@@ -11,7 +11,6 @@ export default defineConfig({
   title: "Levy Contractors",
   projectId: sanityProjectId,
   dataset: sanityDataset,
-  basePath: "/studio",
   plugins: [
     structureTool({
       structure: (S) =>
