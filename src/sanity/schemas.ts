@@ -34,9 +34,11 @@ export const homePage = defineType({
   name: "homePage", title: "Homepage", type: "document",
   fields: [
     defineField({ name: "heroEyebrow", title: "Hero small line", type: "string" }),
-    defineField({ name: "heroHeadline", title: "Hero headline", type: "string" }),
+    defineField({ name: "heroHeadline", title: "Hero headline – line 1", type: "string" }),
+    defineField({ name: "heroHeadlineLine2", title: "Hero headline – line 2", type: "string" }),
+    defineField({ name: "heroAccentLine", title: "Hero headline – red line", type: "string" }),
     defineField({ name: "heroDescription", title: "Hero description", type: "text", rows: 3 }),
-    defineField({ name: "heroTrustPoints", title: "Hero trust points", type: "array", of: [defineArrayMember({ type: "string" })] }),
+    defineField({ name: "heroTrustPoints", title: "Hero trust points (3)", type: "array", of: [defineArrayMember({ type: "string" })], validation: (r) => r.max(3) }),
     img("heroImage", "Hero image"),
     defineField({ name: "ctaHeadline", title: "Call-to-action headline", type: "string" }),
     defineField({ name: "ctaText", title: "Call-to-action text", type: "text", rows: 2 }),

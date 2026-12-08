@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { CheckCircle2, Phone, ShieldCheck, Building2, CalendarClock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { submitQuoteRequest } from "@/lib/quotes.functions";
+import { HERO_DEFAULTS, type HeroContent } from "./hero-defaults";
 import heroImage from "@/assets/hero-abatement.jpg";
 import heroVideo from "@/assets/hero-video.mp4";
 import certWbe from "@/assets/nwboc-wbe-certified-v2.png";
@@ -145,7 +146,8 @@ export function LeadForm({
   );
 }
 
-export function Hero() {
+export function Hero({ content = HERO_DEFAULTS }: { content?: HeroContent }) {
+  const c = content;
   return (
     <section id="top" className="relative isolate min-h-[46rem] overflow-hidden bg-ink lg:min-h-[52rem]">
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -185,23 +187,21 @@ export function Hero() {
             className="eyebrow anim-rise text-safety"
             style={{ animationDelay: "80ms" }}
           >
-            Nashville, Tennessee — Est. 1979
+            {c.eyebrow}
           </p>
           <h1
             className="anim-rise mt-5 font-display text-[2.7rem] leading-[0.95] text-white sm:text-6xl lg:text-7xl"
             style={{ animationDelay: "180ms" }}
           >
-            Experienced Environmental
-            <span className="block">Contractors.</span>
-            <span className="mt-2 block text-safety">Built Around Safety.</span>
+            {c.line1}
+            {c.line2 && <span className="block">{c.line2}</span>}
+            {c.accent && <span className="mt-2 block text-safety">{c.accent}</span>}
           </h1>
           <p
             className="anim-rise mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg"
             style={{ animationDelay: "300ms" }}
           >
-            Levy Contractors provides commercial and industrial asbestos abatement,
-            demolition, and site assessment services across Tennessee, Alabama, Kentucky, and
-            Georgia.
+            {c.description}
           </p>
 
           <div
@@ -222,9 +222,9 @@ export function Hero() {
             style={{ animationDelay: "560ms" }}
           >
             {[
-              { icon: CalendarClock, label: "Since 1979" },
-              { icon: Building2, label: "Commercial & Industrial" },
-              { icon: ShieldCheck, label: "Safety First" },
+              { icon: CalendarClock, label: c.trustPoints[0] },
+              { icon: Building2, label: c.trustPoints[1] },
+              { icon: ShieldCheck, label: c.trustPoints[2] },
             ].map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-3 bg-ink/85 px-5 py-4">
                 <Icon className="h-5 w-5 shrink-0 text-safety" aria-hidden />
